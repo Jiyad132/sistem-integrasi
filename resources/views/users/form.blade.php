@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title', $user->exists ? 'Edit User' : 'Tambah User')
+@section('content')
+<div class="card shadow-sm"><div class="card-body"><form method="post" action="{{ $user->exists ? route('users.update', $user) : route('users.store') }}">@csrf @if($user->exists) @method('PUT') @endif <div class="row g-3"><div class="col-md-6"><label class="form-label">Nama</label><input class="form-control" name="name" value="{{ old('name', $user->name) }}" required></div><div class="col-md-6"><label class="form-label">Email</label><input class="form-control" name="email" type="email" value="{{ old('email', $user->email) }}" required></div><div class="col-md-4"><label class="form-label">Role</label><select class="form-select" name="role"><option value="admin" @selected(old('role', $user->role) === 'admin')>Admin</option><option value="staff" @selected(old('role', $user->role) === 'staff')>Staff</option></select></div><div class="col-md-8"><label class="form-label">Password</label><input class="form-control" name="password" type="password"></div></div><div class="mt-3"><button class="btn btn-dark">Simpan</button></div></form></div></div>
+@endsection

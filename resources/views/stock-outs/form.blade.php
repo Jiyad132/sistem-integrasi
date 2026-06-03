@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title', 'Input Barang Keluar')
+@section('content')
+<div class="card shadow-sm"><div class="card-body"><form method="post" action="{{ route('stock-outs.store') }}">@csrf <div class="row g-3"><div class="col-md-5"><label class="form-label">Barang</label><select class="form-select" name="product_id" required>@foreach($products as $product)<option value="{{ $product->id }}">{{ $product->code }} - {{ $product->name }} (stok {{ $product->stock }})</option>@endforeach</select></div><div class="col-md-2"><label class="form-label">Jumlah</label><input class="form-control" name="quantity" type="number" min="1" required></div><div class="col-md-3"><label class="form-label">Tanggal</label><input class="form-control" name="date" type="date" value="{{ now()->toDateString() }}" required></div><div class="col-12"><label class="form-label">Catatan</label><textarea class="form-control" name="note"></textarea></div></div><div class="mt-3"><button class="btn btn-dark">Simpan</button></div></form></div></div>
+@endsection
